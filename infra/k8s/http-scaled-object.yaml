@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: great-savita-de9ec561a7-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-62edf0-coll-5b43e5f78f114f0488ea81e0464148cc/ # e.g. /infallible-naveen-... great-savita-de9ec561a7/
+  scaleTargetRef:
+    name: great-savita-de9ec561a7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: great-savita-de9ec561a7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: great-savita-de9ec561a7-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: great-savita-de9ec561a7
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
